@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 
 const items = [
@@ -13,43 +14,37 @@ const items = [
 ]
 
 export default function Marquee() {
-  const track1Ref = useRef(null)
-  const track2Ref = useRef(null)
+  const trackRef = useRef(null)
 
   useEffect(() => {
-    const duration = 30
-
-    gsap.to(track1Ref.current, {
-      x: '-50%',
-      duration,
-      ease: 'none',
-      repeat: -1,
-    })
-
-    gsap.to(track2Ref.current, {
-      x: '0%',
-      startAt: { x: '-50%' },
-      duration,
-      ease: 'none',
-      repeat: -1,
-    })
+    const ctx = gsap.context(() => {
+      // Smoother infinite scroll
+      gsap.to(trackRef.current, {
+        x: '-50%',
+        duration: 40,
+        ease: 'none',
+        repeat: -1,
+      })
+    }, trackRef)
+    return () => ctx.revert()
   }, [])
 
   return (
-    <div className="relative py-8 overflow-hidden border-y border-white/[0.04]">
-      {/* Fade edges */}
-      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0A0A0A] to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#0A0A0A] to-transparent z-10 pointer-events-none" />
+    <div className="relative py-12 overflow-hidden border-y border-white/[0.02] bg-white/[0.01]">
+      {/* Heavy fade edges for premium look */}
+      <div className="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-black via-black/80 to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-black via-black/80 to-transparent z-10 pointer-events-none" />
 
-      <div className="flex gap-6" ref={track1Ref} style={{ width: 'max-content' }}>
-        {[...items, ...items].map((item, i) => (
-          <div
+      <div className="flex gap-8 items-center" ref={trackRef} style={{ width: 'max-content' }}>
+        {[...items, ...items, ...items].map((item, i) => (
+          <motion.div
             key={i}
-            className="flex items-center gap-2.5 px-4 py-2 bg-white/[0.03] border border-white/[0.05] rounded-full flex-shrink-0"
+            whileHover={{ scale: 1.05, y: -2 }}
+            className="flex items-center gap-3 px-6 py-3 glass rounded-full flex-shrink-0 cursor-pointer"
           >
-            <span className="text-sm">{item.icon}</span>
-            <span className="text-sm font-medium text-[#A1A1AA] whitespace-nowrap">{item.text}</span>
-          </div>
+            <span className="text-lg drop-shadow-md">{item.icon}</span>
+            <span className="text-sm font-semibold text-zinc-300 tracking-wide whitespace-nowrap">{item.text}</span>
+          </motion.div>
         ))}
       </div>
     </div>
