@@ -9,38 +9,11 @@ const screens = [
   {
     id: 'home',
     label: 'Home',
-    subtitle: 'Your Sanctuary',
+    subtitle: 'Daily Overview',
     color: '#22C55E',
     screenshot: '/Screenshot_20260401-164208.png',
     rotate: -4,
-    zOffset: 0,
-  },
-  {
-    id: 'ai-coach',
-    label: 'Kesari AI',
-    subtitle: 'Live Analysis',
-    color: '#F59E0B',
-    screenshot: '/Screenshot_20260401-164239.png',
-    rotate: 2,
-    zOffset: 20,
-  },
-  {
-    id: 'daily-goals',
-    label: 'Daily Goal',
-    subtitle: 'Track Progress',
-    color: '#6366F1',
-    screenshot: '/Screenshot_20260401-164251.png',
-    rotate: -3,
-    zOffset: 10,
-  },
-  {
-    id: 'missions',
-    label: 'Missions',
-    subtitle: 'Earn XP',
-    color: '#EC4899',
-    screenshot: '/Screenshot_20260401-164306.png',
-    rotate: 3,
-    zOffset: 5,
+    yOffset: 20,
   },
   {
     id: 'focus',
@@ -48,8 +21,8 @@ const screens = [
     subtitle: 'Stay Focused',
     color: '#06B6D4',
     screenshot: '/Screenshot_20260401-164327.png',
-    rotate: -2,
-    zOffset: 15,
+    rotate: 2,
+    yOffset: -10,
   },
   {
     id: 'coach-chat',
@@ -57,8 +30,8 @@ const screens = [
     subtitle: 'Ask Anything',
     color: '#F59E0B',
     screenshot: '/Screenshot_20260401-164348.png',
-    rotate: 4,
-    zOffset: 8,
+    rotate: -2,
+    yOffset: 30,
   },
   {
     id: 'stats-main',
@@ -66,8 +39,8 @@ const screens = [
     subtitle: 'Deep Insights',
     color: '#EC4899',
     screenshot: '/Screenshot_20260401-164411.png',
-    rotate: -1,
-    zOffset: 12,
+    rotate: 5,
+    yOffset: -5,
   },
   {
     id: 'notes',
@@ -75,136 +48,57 @@ const screens = [
     subtitle: 'Smart Notes',
     color: '#22C55E',
     screenshot: '/Screenshot_20260401-164403.png',
-    rotate: 3,
-    zOffset: 6,
-  },
-  {
-    id: 'weekly-focus',
-    label: 'Weekly Focus',
-    subtitle: 'Consistency',
-    color: '#6366F1',
-    screenshot: '/Screenshot_20260401-164422.png',
     rotate: -3,
-    zOffset: 18,
-  },
-  {
-    id: 'scheduler',
-    label: 'Scheduler',
-    subtitle: 'Plan Ahead',
-    color: '#A855F7',
-    screenshot: '/Screenshot_20260401-164434.png',
-    rotate: 2,
-    zOffset: 9,
-  },
-  {
-    id: 'settings',
-    label: 'Settings',
-    subtitle: 'Your Control',
-    color: '#F59E0B',
-    screenshot: '/Screenshot_20260401-164444.png',
-    rotate: -2,
-    zOffset: 10,
-  },
-  {
-    id: 'focus-settings',
-    label: 'Focus & Block',
-    subtitle: 'No Distractions',
-    color: '#06B6D4',
-    screenshot: '/Screenshot_20260401-164503.png',
-    rotate: 3,
-    zOffset: 14,
-  },
-  {
-    id: 'blocked-apps',
-    label: 'App Blocker',
-    subtitle: 'Deep Work',
-    color: '#EC4899',
-    screenshot: '/Screenshot_20260401-164512.png',
-    rotate: -4,
-    zOffset: 7,
+    yOffset: 15,
   },
 ]
 
-// Layered depth card component
 function ScreenCard({ screen, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60, rotate: screen.rotate * 0.5 }}
-      whileInView={{ opacity: 1, y: 0, rotate: screen.rotate }}
-      transition={{ duration: 0.7, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-      viewport={{ once: true, margin: '-100px' }}
+      initial={{ opacity: 0, y: 100 }}
+      whileInView={{ opacity: 1, y: screen.yOffset }}
+      transition={{ duration: 0.8, delay: index * 0.1, type: "spring" }}
+      viewport={{ once: true, margin: "-50px" }}
       whileHover={{
-        scale: 1.06,
+        scale: 1.08,
+        y: screen.yOffset - 20,
         rotate: 0,
-        y: -16,
-        transition: { duration: 0.35, ease: 'easeOut' },
+        zIndex: 50,
       }}
       className="relative flex-shrink-0 cursor-pointer group"
-      style={{ zIndex: screens.length - index + (screen.zOffset / 5 | 0) }}
+      style={{ zIndex: 10 + index, rotate: `${screen.rotate}deg` }}
     >
-      {/* Removed generic neon glow for a subtle premium backlight */}
       <div
-        className="absolute -inset-4 rounded-[44px] opacity-0 group-hover:opacity-100 transition-duration-500 pointer-events-none"
-        style={{
-          boxShadow: `0 0 80px ${screen.color}15`,
-        }}
+        className="absolute -inset-6 rounded-[48px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none blur-[40px]"
+        style={{ background: screen.color }}
       />
 
-      {/* Phone frame */}
       <div
-        className="relative overflow-hidden"
+        className="relative overflow-hidden glass-card"
         style={{
-          width: '185px',
-          borderRadius: '38px',
-          border: '1px solid rgba(255,255,255,0.06)',
-          boxShadow: `0 32px 64px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.02), inset 0 1px 1px rgba(255,255,255,0.1)`,
-          transformStyle: 'preserve-3d',
+          width: '240px',
+          aspectRatio: '9/19.5',
+          borderRadius: '40px',
+          padding: '6px',
         }}
       >
-        <img
-          src={screen.screenshot}
-          alt={screen.label}
-          className="w-full block"
-          loading="lazy"
-        />
-
-        {/* Glare overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'linear-gradient(140deg, rgba(255,255,255,0.07) 0%, transparent 45%)',
-            borderRadius: '38px',
-          }}
-        />
-      </div>
-
-      {/* Label chip below */}
-      <div className="mt-4 text-center">
-        <div
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold"
-          style={{ background: `${screen.color}15`, color: screen.color, border: `1px solid ${screen.color}25` }}
-        >
-          <div className="w-1.5 h-1.5 rounded-full" style={{ background: screen.color }} />
-          {screen.label}
+        <div className="relative w-full h-full rounded-[34px] overflow-hidden bg-black border border-white/10">
+            <img
+            src={screen.screenshot}
+            alt={screen.label}
+            className="w-full h-full object-cover"
+            loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent pointer-events-none" />
         </div>
-        <p className="text-[9px] text-white/30 mt-1">{screen.subtitle}</p>
       </div>
 
-      {/* Zoom-in detail on hover */}
       <motion.div
-        className="absolute -top-3 -right-3 w-12 h-12 rounded-full overflow-hidden border-2 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none"
-        style={{
-          borderColor: screen.color,
-          boxShadow: `0 0 20px ${screen.color}40`,
-          background: '#0A0A0A',
-        }}
+        className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-center opacity-0 group-hover:opacity-100 transition-all duration-300 w-full"
       >
-        <img
-          src={screen.screenshot}
-          alt="zoom"
-          className="w-full block"
-          style={{ transform: 'scale(3) translate(-20%, -10%)', transformOrigin: 'top left' }}
-        />
+        <p className="text-white font-bold text-sm drop-shadow-md">{screen.label}</p>
+        <p className="text-zinc-400 text-xs font-medium">{screen.subtitle}</p>
       </motion.div>
     </motion.div>
   )
@@ -213,136 +107,56 @@ function ScreenCard({ screen, index }) {
 export default function Screenshots() {
   const trackRef = useRef(null)
   const sectionRef = useRef(null)
-  const headingRef = useRef(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const track = trackRef.current
       if (!track) return
 
-      const totalWidth = track.scrollWidth - track.parentElement.offsetWidth
+      const totalWidth = track.scrollWidth - window.innerWidth + 400
 
-      // Horizontal scroll via ScrollTrigger
       gsap.to(track, {
         x: -totalWidth,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: () => `+=${totalWidth + 300}`,
-          scrub: 1.2,
+          end: () => `+=${totalWidth}`,
+          scrub: 1,
           pin: true,
           anticipatePin: 1,
         },
       })
-
-      // Heading entrance
-      gsap.fromTo(
-        headingRef.current,
-        { y: 40, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
-          scrollTrigger: {
-            trigger: headingRef.current,
-            start: 'top 90%',
-            toggleActions: 'play none none none',
-          }
-        }
-      )
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="screenshots" ref={sectionRef} className="overflow-hidden relative">
-      {/* Reduced background atmosphere */}
-      <div className="absolute inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.03) 0%, transparent 60%)',
-      }} />
+    <section id="screenshots" ref={sectionRef} className="overflow-hidden relative bg-black">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-900/10 via-black to-black pointer-events-none" />
 
-      <div className="sticky top-0 h-screen flex flex-col justify-center">
-        {/* Heading */}
-        <div ref={headingRef} className="container-max mb-10">
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#6366F1] mb-3">
-                Full App Showcase
-              </p>
-              <h2 className="text-4xl lg:text-[56px] tracking-tighter font-bold text-white leading-[1.05]">
-                Every screen,<br />
-                <span className="text-[#A1A1AA]">crafted with intent.</span>
-              </h2>
-            </div>
-            <div className="hidden md:flex items-center gap-2 text-[#A1A1AA] text-sm">
-              <div className="flex gap-1">
-                {[...Array(3)].map((_, i) => (
-                  <div key={i} className="w-1.5 h-1.5 rounded-full" style={{ background: i === 0 ? '#6366F1' : 'rgba(255,255,255,0.2)' }} />
-                ))}
-              </div>
-              Scroll to explore →
-            </div>
-          </div>
-
-          {/* Progress indicator */}
-          <div className="mt-6 h-px bg-white/[0.06] rounded-full overflow-hidden max-w-xs">
-            <motion.div
-              className="h-full rounded-full"
-              style={{ background: 'linear-gradient(90deg, #6366F1, #8B5CF6)' }}
-              initial={{ width: '0%' }}
-              whileInView={{ width: '100%' }}
-              transition={{ duration: 8, ease: 'linear' }}
-              viewport={{ once: true }}
-            />
+      <div className="h-screen flex flex-col justify-center">
+        <div className="container-max mb-16 relative z-10">
+          <div className="text-center max-w-3xl mx-auto">
+            <h2 className="text-5xl lg:text-[64px] tracking-tighter font-extrabold text-white leading-[1.1] mb-6">
+              A masterclass in <br/>
+              <span className="gradient-primary">visual design.</span>
+            </h2>
           </div>
         </div>
 
-        {/* Horizontal scroll carousel */}
-        <div className="overflow-hidden pl-6 md:pl-[max(24px,calc((100vw-1200px)/2+24px))]">
+        <div className="overflow-visible pl-12 md:pl-[max(48px,calc((100vw-1200px)/2+24px))]">
           <div
             ref={trackRef}
-            className="flex items-end gap-6 w-max"
-            style={{ paddingRight: '10vw', paddingBottom: '20px' }}
+            className="flex items-center gap-12 w-max pb-20 pt-10"
+            style={{ paddingRight: '20vw' }}
           >
             {screens.map((screen, i) => (
               <ScreenCard key={screen.id} screen={screen} index={i} />
             ))}
-
-            {/* End CTA card */}
-            <div
-              className="flex-shrink-0 flex flex-col items-center justify-center gap-5 px-8"
-              style={{ width: '220px', height: '400px' }}
-            >
-              <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.05)' }}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="#6366F1"/>
-                </svg>
-              </div>
-              <div className="text-center">
-                <p className="text-sm font-bold text-white mb-1">Ready to start?</p>
-                <p className="text-[11px] text-white/40 mb-5">Join 2,000+ students already on StudyHub</p>
-                <a
-                  href="#cta"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white tracking-tight transition-all"
-                  style={{
-                    background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02))',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.1)',
-                  }}
-                >
-                  Download Free
-                </a>
-              </div>
-            </div>
           </div>
         </div>
-
-        {/* Fade-out gradients on sides */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 z-10"
-          style={{ background: 'linear-gradient(to right, #0A0A0A, transparent)' }} />
       </div>
     </section>
   )

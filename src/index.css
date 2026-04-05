@@ -12,20 +12,6 @@
   --color-subtle: #3F3F46;
 
   --font-sans: 'Inter', system-ui, sans-serif;
-
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 12px;
-  --spacing-4: 16px;
-  --spacing-5: 20px;
-  --spacing-6: 24px;
-  --spacing-8: 32px;
-  --spacing-10: 40px;
-  --spacing-12: 48px;
-  --spacing-16: 64px;
-  --spacing-20: 80px;
-  --spacing-24: 96px;
-  --spacing-32: 128px;
 }
 
 *, *::before, *::after {
@@ -48,50 +34,44 @@ body {
   line-height: 1.6;
 }
 
-/* Noise texture overlay */
+/* Advanced Noise texture overlay */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.025;
+  mix-blend-mode: overlay;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #6366F1, #8B5CF6);
-  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5CF6;
+  background: rgba(99, 102, 241, 0.6);
 }
 
-/* Selection */
 ::selection {
-  background: rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.4);
   color: #FFFFFF;
 }
 
-/* ─────────────────────────────
-   Layout utilities
-───────────────────────────── */
 .container-max {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* ─────────────────────────────
-   Typography gradients
-───────────────────────────── */
+/* Modern Typography gradients */
 .gradient-text {
   background: linear-gradient(135deg, #FFFFFF 0%, #A1A1AA 100%);
   -webkit-background-clip: text;
@@ -100,67 +80,56 @@ body::before {
 }
 
 .gradient-primary {
-  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A855F7 100%);
+  background: linear-gradient(135deg, #818CF8 0%, #C084FC 50%, #E879F9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: hueRotate 10s infinite linear;
 }
 
-.gradient-accent {
-  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─────────────────────────────
-   Glows & shadows
-───────────────────────────── */
-.glow-subtle {
-  box-shadow: 0 0 40px rgba(99, 102, 241, 0.04);
-}
-
-.glow-primary {
-  box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.1), 0 0 120px rgba(99, 102, 241, 0.05);
-}
-
-.neon-violet {
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2), 0 0 60px rgba(99, 102, 241, 0.08);
-}
-
-/* ─────────────────────────────
-   Glass effect & Premium Cards
-───────────────────────────── */
+/* Glassmorphism & Premium Borders */
 .glass {
-  background: rgba(10, 10, 12, 0.6);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(10, 10, 12, 0.4);
   backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
 }
 
 .glass-card {
-  background: rgba(12, 12, 14, 0.5);
-  -webkit-backdrop-filter: blur(32px);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.4) 0%, rgba(15, 15, 18, 0.6) 100%);
   backdrop-filter: blur(32px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 20px;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06), 0 4px 20px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ─────────────────────────────
-   Borders
-───────────────────────────── */
-.border-subtle {
-  border: 1px solid rgba(255, 255, 255, 0.04);
+.glass-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(99, 102, 241, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
-/* ─────────────────────────────
-   Section spacing
-───────────────────────────── */
+/* Glows */
+.glow-primary {
+  box-shadow: 0 0 60px -15px rgba(99, 102, 241, 0.3), 0 0 120px rgba(139, 92, 246, 0.15);
+}
+
+/* Grid Background Pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
 .section-py {
-  padding-top: 120px;
-  padding-bottom: 120px;
+  padding-top: 140px;
+  padding-bottom: 140px;
 }
 
 @media (max-width: 768px) {
@@ -170,49 +139,33 @@ body::before {
   }
 }
 
-/* ─────────────────────────────
-   Phone mockup appearance
-───────────────────────────── */
-.phone-glow-violet {
-  filter: drop-shadow(0 0 40px rgba(99, 102, 241, 0.2));
+/* Animations */
+@keyframes hueRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
 }
 
-/* ─────────────────────────────
-   Feature row alternating layout
-───────────────────────────── */
-.feature-row + .feature-row {
-  position: relative;
-}
-
-.feature-row + .feature-row::before {
-  content: '';
-  position: absolute;
-  top: -56px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1px;
-  height: 56px;
-  background: linear-gradient(180deg, transparent, rgba(99, 102, 241, 0.2), transparent);
-}
-
-/* ─────────────────────────────
-   Horizontal scroll section
-───────────────────────────── */
-.h-scroll-track {
-  will-change: transform;
-}
-
-/* ─────────────────────────────
-   Animations
-───────────────────────────── */
-@keyframes float-slow {
+@keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
+  50% { transform: translateY(-16px); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.15; }
-  50% { opacity: 0.3; }
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #A1A1AA 0%,
+    #FFFFFF 50%,
+    #A1A1AA 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
 }
 
 @keyframes shimmer {
@@ -220,55 +173,12 @@ body::before {
   100% { background-position: 200% center; }
 }
 
-.animate-float {
-  animation: float-slow 6s ease-in-out infinite;
+.headline-line {
+  display: inline-block;
+  overflow: hidden;
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-/* Shimmer text effect */
-.shimmer-text {
-  background: linear-gradient(
-    90deg,
-    #6366F1 0%,
-    #A855F7 25%,
-    #22C55E 50%,
-    #A855F7 75%,
-    #6366F1 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 4s linear infinite;
-}
-
-/* ─────────────────────────────
-   Card perspectives
-───────────────────────────── */
-.perspective-card {
-  perspective: 1200px;
-  transform-style: preserve-3d;
-}
-
-/* ─────────────────────────────
-   Screenshot depth stack
-───────────────────────────── */
-.screen-stack {
-  filter: drop-shadow(0 32px 64px rgba(0, 0, 0, 0.9));
-}
-
-/* ─────────────────────────────
-   Neon border accents (Refined)
-───────────────────────────── */
-.neon-border-violet {
-  border-color: rgba(99, 102, 241, 0.2) !important;
-  box-shadow: inset 0 0 20px rgba(99, 102, 241, 0.03), 0 0 30px rgba(99, 102, 241, 0.08);
-}
-
-.neon-border-green {
-  border-color: rgba(34, 197, 94, 0.2) !important;
-  box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.03), 0 0 30px rgba(34, 197, 94, 0.08);
+.headline-word {
+  display: inline-block;
+  transform: translateY(100%);
 }
