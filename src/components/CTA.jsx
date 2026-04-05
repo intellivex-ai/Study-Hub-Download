@@ -7,6 +7,13 @@ import DownloadButton from './DownloadButton'
 
 gsap.registerPlugin(ScrollTrigger)
 
+
+const TRUST_SIGNALS = [
+  { icon: '🔒', text: 'End-to-end encrypted' },
+  { icon: '⚡', text: 'Offline support' },
+  { icon: '🆓', text: 'Free forever plan' },
+];
+
 export default function CTA() {
   const sectionRef = useRef(null)
   const contentRef = useRef(null)
@@ -84,11 +91,7 @@ export default function CTA() {
 
             {/* Trust signals */}
             <div className="mt-10 flex items-center justify-center gap-6 flex-wrap">
-              {[
-                { icon: '🔒', text: 'End-to-end encrypted' },
-                { icon: '⚡', text: 'Offline support' },
-                { icon: '🆓', text: 'Free forever plan' },
-              ].map((item) => (
+              {TRUST_SIGNALS.map((item) => (
                 <div key={item.text} className="flex items-center gap-1.5">
                   <span className="text-sm">{item.icon}</span>
                   <span className="text-xs text-[#A1A1AA]">{item.text}</span>
